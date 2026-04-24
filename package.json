@@ -4,6 +4,8 @@
   "description": "",
   "main": "index.js",
   "scripts": {
+    "install:all": "cd clinic-api && npm install && cd ../service-login && npm install && cd ../service-notification && npm install",
+    "audit:fix:all": "cd clinic-api && npm audit fix && cd ../service-login && npm audit fix && cd ../service-notification && npm audit fix",
     "test": "echo \"Error: no test specified\" && exit 1"
   },
   "repository": {
