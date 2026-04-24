@@ -1,23 +1,19 @@
 services:
-  api:
-    build:
-      context: ..
-      dockerfile: .docker/Dockerfile
-    ports:
-      - "3000:3000"
-    volumes:
-      - ../src:/app/src
-    environment:
-      - MONGO_URL=mongodb://mongo:27017/clinic
-    depends_on:
-      - mongo
-
-  mongo:
+  mongodb:
     image: mongo:7
     ports:
       - "27017:27017"
     volumes:
       - mongo_data:/data/db
+
+  rabbitmq:
+    image: rabbitmq:3-management
+    ports:
+      - "5672:5672"
+      - "15672:15672"
+    environment:
+      - RABBITMQ_DEFAULT_USER=admin
+      - RABBITMQ_DEFAULT_PASS=admin
 
 volumes:
   mongo_data:
