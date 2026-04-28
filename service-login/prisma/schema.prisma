@@ -11,3 +11,23 @@ generator client {
 datasource db {
   provider = "postgresql"
 }
+
+model User {
+  id       String @id @default(uuid())
+  email    String @unique
+  name     String
+  age      Int?
+  login    String @unique
+  password String
+  role     Role   @default(CLIENT)
+
+  createAt  DateTime @default(now())
+  updatedAt DateTime @default(now()) @updatedAt
+
+  @@map("user")
+}
+
+enum Role {
+  CLIENT
+  ADMIN
+}
